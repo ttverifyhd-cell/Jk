@@ -14,10 +14,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
-      - run: gradle :app:assembleDebug --stacktrace
+      - name: Unpack and build
         env:
           GOOGLE_WEB_CLIENT_ID: ${{ vars.GOOGLE_WEB_CLIENT_ID }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: LiquidBrowser-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+        run: |
+          for z in *.zip; do
+            if [ -f "$z" ]; then unzip -o -q "$z" -d unpacked; fi
+          done
+          FILE=$(find . -name settings.gradle.kt
